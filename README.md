@@ -85,4 +85,4 @@ Building with LLMs. I'm working through Anthropic's Claude Academy courses, star
 
 Senior software engineering roles, frontend or full stack. Remote in the UK, or hybrid in Glasgow / Edinburgh. Settled status, no sponsorship needed.
 
-[julianpalomo.dev](https://julianpalomo.dev) · [LinkedIn](https://www.linkedin.com/in/julianpalomo) · [hello@julianpalomo.dev](mailto:hello@julianpalomo.dev) · [formatglasgow.com](https://formatglasgow.com)
+[julianpalomo.dev](https://julianpalomo.dev) · [LinkedIn](https://www.linkedin.com/in/julianpalomo) · [hello@julianpalomo.dev](mailto:hello@julianpalomo.dev)
