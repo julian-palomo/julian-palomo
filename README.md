@@ -11,6 +11,7 @@ Senior software engineer with 10+ years in the industry and 7+ years of React. F
 
 - Designed, built and run Form:at alone, an offline-first PWA on Cloudflare in production: 500+ commits since May 2026.
 - Built julianpalomo.dev, a personal site with an AI assistant grounded in facts I have confirmed, tested with LLM evals in CI.
+- Building Paste & Taste in the open, a recipe app on Cloudflare Workers with passwordless login and passkeys, a typed OpenAPI contract and Postgres.
 - Upgraded the Motors.co.uk monolith (ASP.NET + React) from React 17 to 19, in two phases.
 - Replaced Redux entirely with Zustand (16 domain slices, ~240 files), documented the new store for the team, then adopted the React Compiler.
 - Moved analytics to GA4 across both web apps, with the Next.js app's tracking rebuilt on a single data layer.
@@ -19,16 +20,17 @@ Senior software engineer with 10+ years in the industry and 7+ years of React. F
 
 ## Featured projects
 
-### [Form:at](https://github.com/julian-palomo/form-at) · [formatglasgow.com](https://formatglasgow.com)
+### [Paste & Taste](https://github.com/julian-palomo/paste-and-taste) · being built
 
-PWA for a Glasgow techno collective. Its recorded sets are 90-minute mixes of 100–220MB, and you can save them to your phone and play them on the Glasgow Subway with no signal. Most of the architecture exists to serve that.
+A recipe app I'm building in the open: save a recipe shared on Instagram, YouTube or any web page, keep it in one clean format, and cook from it, with friends rather than followers. Not launched yet: it runs on a preview, with sign-up by invitation.
 
-- **Offline audio:** IndexedDB with a storage-quota pre-flight, and a custom service worker that serves HTTP Range requests so seeking works offline. Lock-screen playback through the Media Session API.
-- **Full stack on Cloudflare:** TanStack Start (React 19) on Pages/Workers, D1 (SQLite) for the catalogue and analytics, R2 for audio with versioned immutable keys, presigned direct-to-R2 uploads for 220MB files, and Web Push sent from Workers.
-- **Admin dashboard** behind Cloudflare Access, with server-side JWT verification on every write endpoint.
-- **Monorepo:** pnpm + Turborepo, a shared design system (Storybook, Chromatic visual tests), Vitest and Playwright on Chromium and WebKit, CI/CD on GitHub Actions. Built AI-assisted with Claude Code under a written agent working agreement (CLAUDE.md).
+- **A typed contract:** a Hono API and a TanStack Start web app on Cloudflare Workers, with a React Native app planned. The API writes its OpenAPI document from its zod schemas, the client the apps call it through is generated from that document, and CI fails if either drifts.
+- **Passwordless login:** Better Auth with a code by email and optional passkeys, chosen after measuring that hashing a password didn't fit the CPU limit of Workers' free plan.
+- **Postgres on Neon** through Hyperdrive and Drizzle, with schema changes in expand-and-contract steps tested on PGlite. Every merge deploys to preview, then production, each with a smoke test.
+- **Measure first:** throwaway prototypes tested how to read an Instagram post with one tap, and which AI model turns it into a recipe, before anything was built on either.
+- **An agent workflow with reviews:** each change is a GitHub issue. Claude Code plans it on the issue, a reviewer subagent checks the plan, tests come first, a second Claude reviews the pull request, and I merge. Every decision has a short record, with the options that lost.
 
-`TypeScript` `React 19` `TanStack Start` `Cloudflare Workers` `D1` `R2` `Service Worker` `IndexedDB` `Vitest` `Playwright`
+`TypeScript` `React 19` `TanStack Start` `Hono` `Cloudflare Workers` `PostgreSQL` `Drizzle` `Better Auth` `Passkeys` `OpenAPI`
 
 ### [julianpalomo.dev](https://github.com/julian-palomo/julianpalomo.dev) · [julianpalomo.dev](https://julianpalomo.dev)
 
@@ -42,6 +44,17 @@ My personal site, with an AI assistant that answers questions about my experienc
 
 `TypeScript` `React 19` `TanStack Start` `Cloudflare Workers` `D1` `Claude` `Vercel AI SDK` `LLM evals`
 
+### [Form:at](https://github.com/julian-palomo/form-at) · [formatglasgow.com](https://formatglasgow.com)
+
+PWA for a Glasgow techno collective. Its recorded sets are 90-minute mixes of 100–220MB, and you can save them to your phone and play them on the Glasgow Subway with no signal. Most of the architecture exists to serve that.
+
+- **Offline audio:** IndexedDB with a storage-quota pre-flight, and a custom service worker that serves HTTP Range requests so seeking works offline. Lock-screen playback through the Media Session API.
+- **Full stack on Cloudflare:** TanStack Start (React 19) on Pages/Workers, D1 (SQLite) for the catalogue and analytics, R2 for audio with versioned immutable keys, presigned direct-to-R2 uploads for 220MB files, and Web Push sent from Workers.
+- **Admin dashboard** behind Cloudflare Access, with server-side JWT verification on every write endpoint.
+- **Monorepo:** pnpm + Turborepo, a shared design system (Storybook, Chromatic visual tests), Vitest and Playwright on Chromium and WebKit, CI/CD on GitHub Actions. Built AI-assisted with Claude Code under a written agent working agreement (CLAUDE.md).
+
+`TypeScript` `React 19` `TanStack Start` `Cloudflare Workers` `D1` `R2` `Service Worker` `IndexedDB` `Vitest` `Playwright`
+
 ---
 
 ## Currently learning
@@ -54,7 +67,7 @@ Building with LLMs. I'm working through Anthropic's Claude Academy courses, star
 
 **Web platform** &nbsp; PWA · Service Workers · IndexedDB · Web Push · Media Session API · Core Web Vitals
 
-**Backend & cloud** &nbsp; Node.js · Cloudflare (Workers, Pages, D1, R2) · AWS (Lambda, API Gateway, S3, Cognito) · MongoDB · REST
+**Backend & cloud** &nbsp; Node.js · Hono · Cloudflare (Workers, Pages, D1, R2) · PostgreSQL (Neon, Drizzle) · AWS (Lambda, API Gateway, S3, Cognito) · MongoDB · REST
 
 **AI** &nbsp; Claude (Vercel AI SDK) · LLM evals · Claude Code
 
