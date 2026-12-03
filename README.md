@@ -20,7 +20,7 @@ Senior software engineer with 10+ years in the industry and 7+ years of React. F
 
 ## Featured projects
 
-### [Paste & Taste](https://github.com/julian-palomo/paste-and-taste) · being built
+### [Paste & Taste](https://github.com/julian-palomo/paste-and-taste) · [pasteandtaste.app](https://pasteandtaste.app) being built
 
 A recipe app I'm building in the open: save a recipe shared on Instagram, YouTube or any web page, keep it in one clean format, and cook from it, with friends rather than followers. Not launched yet: it runs on a preview, with sign-up by invitation.
 
@@ -32,7 +32,7 @@ A recipe app I'm building in the open: save a recipe shared on Instagram, YouTub
 
 `TypeScript` `React 19` `TanStack Start` `Hono` `Cloudflare Workers` `PostgreSQL` `Drizzle` `Better Auth` `Passkeys` `OpenAPI`
 
-### [julianpalomo.dev](https://github.com/julian-palomo/julianpalomo.dev) · [julianpalomo.dev](https://julianpalomo.dev)
+### [My CV AI assistant](https://github.com/julian-palomo/julianpalomo.dev) · [julianpalomo.dev](https://julianpalomo.dev)
 
 My personal site, with an AI assistant that answers questions about my experience only from facts I have confirmed.
 
